@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center mb-4">
+    <h2>Welcome, {{ username }}! 👋</h2>
+    <p class="text-muted">Please select an option below to proceed:</p>
+</div> 
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    <!-- Option 1: Exam Notifications -->
+    <div class="col">
+        <div class="card h-100 shadow-sm text-center p-3">
+            <div class="card-body">
+                <h3 class="card-title">📅</h3>
+                <h5 class="card-title mt-2">Exam Notifications</h5>
+                <p class="card-text text-muted">Track upcoming entrance exams and application deadlines.</p>
+                <a href="{{ url_for('exams') }}" class="btn btn-outline-primary">Proceed</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Option 2 -->
+    <div class="col">
+        <div class="card h-100 shadow-sm text-center p-3">
+            <div class="card-body">
+                <h3 class="card-title">🎓</h3>
+                <h5 class="card-title mt-2">Course Information</h5>
+                <p class="card-text text-muted">Explore top courses and study paths.</p>
+                <a href="{{ url_for('courses') }}" class="btn btn-outline-primary">Proceed</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Option 3 -->
+    <div class="col">
+        <div class="card h-100 shadow-sm text-center p-3">
+            <div class="card-body">
+                <h3 class="card-title">🎯</h3>
+                <h5 class="card-title mt-2">Scholarship Alerts</h5>
+                <p class="card-text text-muted">Stay updated on funding and deadlines.</p>
+                <a href="{{ url_for('scholarships') }}" class="btn btn-outline-primary">Proceed</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Option 4 -->
+    <div class="col">
+        <div class="card h-100 shadow-sm text-center p-3">
+            <div class="card-body">
+                <h3 class="card-title">💼</h3>
+                <h5 class="card-title mt-2">Placement Information</h5>
+                <p class="card-text text-muted">Check recruiter lists and interview tips.</p>
+                <a href="{{ url_for('placements') }}" class="btn btn-outline-primary">Proceed</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Option 5 -->
+    <div class="col">
+        <div class="card h-100 shadow-sm text-center p-3">
+            <div class="card-body">
+                <h3 class="card-title">👨‍🎓</h3>
+                <h5 class="card-title mt-2">Career Guidance</h5>
+                <p class="card-text text-muted">Get expert mentorship and roadmaps.</p>
+                <a href="{{ url_for('guidance') }}" class="btn btn-outline-primary">Proceed</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

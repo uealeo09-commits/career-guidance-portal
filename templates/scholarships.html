@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-4">
+    <div class="card shadow p-4 mb-4 d-flex flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <h2 class="mb-1 text-primary">🎓 Upcoming Scholarship Alerts (Dec 2026 Onwards)</h2>
+            <p class="text-muted mb-0">Automatically synced from Government & Private scholarship portals. Expired deadlines are removed automatically.</p>
+        </div>
+        <a href="{{ url_for('sync_scholarships') }}" class="btn btn-primary btn-sm">🔄 Sync Now</a>
+    </div>
+
+    <ul class="nav nav-tabs mb-3" id="schTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active fw-bold" data-bs-toggle="tab" data-bs-target="#all-sch" type="button" role="tab">All Scholarships ({{ scholarships|length }})</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold" data-bs-toggle="tab" data-bs-target="#govt-sch" type="button" role="tab">Government</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold" data-bs-toggle="tab" data-bs-target="#priv-sch" type="button" role="tab">Private</button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="schTabContent">
+        {% for tab_id, cat_name in [('all-sch', 'ALL'), ('govt-sch', 'Government'), ('priv-sch', 'Private')] %}
+        <div class="tab-pane fade {% if loop.first %}show active{% endif %}" id="{{ tab_id }}" role="tabpanel">
+            <div class="card shadow p-4 border-top-0">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Scholarship / Scheme</th>
+                                <th>Type</th>
+                                <th>Financial Support</th>
+                                <th>Eligibility</th>
+                                <th>Deadline</th>
+                                <th>Official Portal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% set ns = namespace(has_rows=false) %}
+                            {% for s in scholarships %}
+                                {% if cat_name == 'ALL' or s.category == cat_name %}
+                                    {% set ns.has_rows = true %}
+                                    <tr>
+                                        <td><strong>{{ s.name }}</strong></td>
+                                        <td>
+                                            <span class="badge {% if s.category == 'Government' %}bg-success{% else %}bg-warning text-dark{% endif %}">
+                                                {{ s.category }}
+                                            </span>
+                                        </td>
+                                        <td>{{ s.reward }}</td>
+                                        <td>{{ s.eligibility }}</td>
+                                        <td><span class="text-danger fw-bold">{{ s.deadline }}</span></td>
+                                        <td>
+                                            {% if s.official_link %}
+                                                <a href="{{ s.official_link }}" target="_blank" class="btn btn-sm btn-outline-primary">Apply / Open ↗</a>
+                                            {% else %}
+                                                <span class="text-muted">N/A</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endif %}
+                            {% endfor %}
+                            {% if not ns.has_rows %}
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-3">No upcoming scholarships in this category yet. Click <strong>Sync Now</strong> to fetch updates.</td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="mt-4">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

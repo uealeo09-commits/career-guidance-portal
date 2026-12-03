@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-4">
+    <div class="card shadow p-4 mb-4">
+        <h2 class="mb-2 text-primary">🎓 All-India Career & Placement Guide (Post 12th)</h2>
+        <p class="text-muted">A comprehensive stream-wise mapping of degrees, entrance pathways, and entry-level compensation.</p>
+    </div>
+
+    <!-- Navigation Tabs for Course Categories -->
+    <ul class="nav nav-tabs mb-4" id="courseTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active fw-bold" id="med-tab" data-bs-toggle="tab" data-bs-target="#med" type="button" role="tab">1. Medical & Healthcare</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold" id="eng-tab" data-bs-toggle="tab" data-bs-target="#eng" type="button" role="tab">2. Engineering & Tech</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold" id="sci-tab" data-bs-toggle="tab" data-bs-target="#sci" type="button" role="tab">3. Computer & Science</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold" id="com-tab" data-bs-toggle="tab" data-bs-target="#com" type="button" role="tab">4. Commerce & Finance</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold" id="law-tab" data-bs-toggle="tab" data-bs-target="#law" type="button" role="tab">5. Law & Humanities</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold" id="cre-tab" data-bs-toggle="tab" data-bs-target="#cre" type="button" role="tab">6. Creative Careers</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold" id="avi-tab" data-bs-toggle="tab" data-bs-target="#avi" type="button" role="tab">7. Aviation & Defence</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold" id="sal-tab" data-bs-toggle="tab" data-bs-target="#sal" type="button" role="tab">8. Placement Salaries</button>
+        </li>
+    </ul>
+
+    <!-- Tab Content -->
+    <div class="tab-content" id="courseTabContent">
+        
+        <!-- 1. Medical & Healthcare -->
+        <div class="tab-pane fade show active" id="med" role="tabpanel">
+            <div class="card shadow p-4">
+                <h3 class="text-success mb-2">1. Medical & Healthcare Courses</h3>
+                <p class="text-muted small">Core Requirement: Primarily for Physics, Chemistry, and Biology (PCB) students. NEET-UG governs central and state admissions for major clinical medical programs.</p>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Degree / Course</th>
+                                <th>Class 12</th>
+                                <th>Duration</th>
+                                <th>Entrance Exam / Route</th>
+                                <th>Common Career Pathways</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>MBBS</strong></td><td>PCB</td><td>5.5 Yrs (incl. Intern)</td><td>NEET-UG</td><td>Medical Officer, General Physician, Surgeon</td></tr>
+                            <tr><td><strong>BDS</strong></td><td>PCB</td><td>5 Years</td><td>NEET-UG</td><td>Dental Surgeon, Oral Pathologist</td></tr>
+                            <tr><td><strong>BAMS</strong></td><td>PCB</td><td>5.5 Years</td><td>NEET-UG</td><td>Ayurvedic Physician, Medical Officer</td></tr>
+                            <tr><td><strong>BHMS</strong></td><td>PCB</td><td>5.5 Years</td><td>NEET-UG</td><td>Homeopathic Practitioner</td></tr>
+                            <tr><td><strong>BUMS / BSMS</strong></td><td>PCB</td><td>5.5 Years</td><td>NEET-UG</td><td>Unani/Siddha Medicine Practitioner</td></tr>
+                            <tr><td><strong>BVSC & AH</strong></td><td>PCB</td><td>5.5 Years</td><td>NEET/State CET</td><td>Veterinary Doctor, Livestock Specialist</td></tr>
+                            <tr><td><strong>B.Sc Nursing</strong></td><td>PCB</td><td>4 Years</td><td>State / University Exams</td><td>Registered Nurse, Clinical Specialist</td></tr>
+                            <tr><td><strong>B.Pharm</strong></td><td>PCM/PCB</td><td>4 Years</td><td>State CET/University Route</td><td>Pharmacist, QA/QC Specialist, Pharma Sales</td></tr>
+                            <tr><td><strong>Pharm.D</strong></td><td>PCM/PCB</td><td>6 Years</td><td>State/Institute Route</td><td>Clinical Pharmacist, Regulatory Affairs</td></tr>
+                            <tr><td><strong>BPT (Physiotherapy)</strong></td><td>PCB</td><td>4.5 Years</td><td>State CET/University Route</td><td>Physiotherapist, Sports Rehab Specialist</td></tr>
+                            <tr><td><strong>BOT (Occupational)</strong></td><td>PCB</td><td>4.5 Years</td><td>State CET/University Route</td><td>Occupational Therapist</td></tr>
+                            <tr><td><strong>BMLT (Lab Tech)</strong></td><td>PCB</td><td>3-4 Years</td><td>State / University Route</td><td>Medical Lab Technologist, Diagnostics</td></tr>
+                            <tr><td><strong>B.Sc Radiology</strong></td><td>PCB</td><td>3-4 Years</td><td>State / University Route</td><td>Radiology/Imaging Technologist</td></tr>
+                            <tr><td><strong>Optometry (B.Optom)</strong></td><td>PCB / Science</td><td>3-4 Years</td><td>State / University Route</td><td>Optometrist, Ophthalmic Assistant</td></tr>
+                            <tr><td><strong>B.Sc OTT / Anesthesia</strong></td><td>PCB</td><td>3-4 Years</td><td>State / University Route</td><td>OT Technologist, Anesthesia Assistant</td></tr>
+                            <tr><td><strong>B.Sc Nutrition</strong></td><td>PCB / Science</td><td>3-4 Years</td><td>University Entrance / Merit</td><td>Clinical Dietitian, Nutritionist</td></tr>
+                            <tr><td><strong>B.Sc Biotech / Micro</strong></td><td>PCB/PCM</td><td>3-4 Years</td><td>CUET/University Route</td><td>Microbiologist, Biotech Research Analyst</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Engineering & Tech -->
+        <div class="tab-pane fade" id="eng" role="tabpanel">
+            <div class="card shadow p-4">
+                <h3 class="text-primary mb-2">2. Engineering, Architecture & Technology</h3>
+                <p class="text-muted small">Core Requirement: Physics, Chemistry, and Mathematics (PCM). National admission for premier institutes operates via JEE Main & JEE Advanced.</p>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Branch / Program</th>
+                                <th>Subjects</th>
+                                <th>Duration</th>
+                                <th>Entrance Exam / Route</th>
+                                <th>Common Career Pathways</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>B.E./B.Tech CSE</strong></td><td>PCM</td><td>4 Years</td><td>JEE Main, Advanced, KCET, COMEDK</td><td>Software Engineer, Developer</td></tr>
+                            <tr><td><strong>Information Tech.</strong></td><td>PCM</td><td>4 Years</td><td>JEE/State CETs / Private Exams</td><td>IT Engineer, Systems Analyst</td></tr>
+                            <tr><td><strong>AI & Machine Learning</strong></td><td>PCM</td><td>4 Years</td><td>JEE/State CETs / Institute Tests</td><td>AI Specialist, ML Engineer</td></tr>
+                            <tr><td><strong>Data Science Engg.</strong></td><td>PCM</td><td>4 Years</td><td>JEE/State CETs / Institute Tests</td><td>Data Engineer, Data Analyst</td></tr>
+                            <tr><td><strong>Cybersecurity Engg.</strong></td><td>PCM</td><td>4 Years</td><td>JEE/State CETs / Institute Tests</td><td>Security Engineer, SOC Analyst</td></tr>
+                            <tr><td><strong>Electronics & Comm (ECE)</strong></td><td>PCM</td><td>4 Years</td><td>JEE Main / State CETs</td><td>VLSI Engineer, Embedded Systems</td></tr>
+                            <tr><td><strong>Electrical Engg. (EE/EEE)</strong></td><td>PCM</td><td>4 Years</td><td>JEE Main / State CETs</td><td>Power Grid Engineer, Control Systems</td></tr>
+                            <tr><td><strong>Mechanical Engg.</strong></td><td>PCM</td><td>4 Years</td><td>JEE Main / State CETs</td><td>Automotive Engineer, CAD Designer</td></tr>
+                            <tr><td><strong>Civil Engineering</strong></td><td>PCM</td><td>4 Years</td><td>JEE Main / State CETs</td><td>Structural / Site Engineer</td></tr>
+                            <tr><td><strong>Chemical Engg.</strong></td><td>PCM</td><td>4 Years</td><td>JEE Main / State CETs</td><td>Process Engineer, Plant Manager</td></tr>
+                            <tr><td><strong>Aerospace Engg.</strong></td><td>PCM</td><td>4 Years</td><td>JEE Main / Institute Entrance</td><td>Flight Dynamics, Avionics Tech</td></tr>
+                            <tr><td><strong>Biotech/Biomedical</strong></td><td>PCM/PCB</td><td>4 Years</td><td>JEE/State CET / University Route</td><td>Bio-process Engineer, Device Tech</td></tr>
+                            <tr><td><strong>Robotics & Automation</strong></td><td>PCM</td><td>4 Years</td><td>JEE/State CETs</td><td>Robotics Engineer, Mechatronics</td></tr>
+                            <tr><td><strong>Marine Engineering</strong></td><td>PCM</td><td>4 Years</td><td>IMU CET / Marine Institutes</td><td>Marine Engineer, Ship Systems</td></tr>
+                            <tr><td><strong>B.Arch (Architecture)</strong></td><td>PCM</td><td>5 Years</td><td>NATA / JEE Main Paper 2A</td><td>Licensed Architect, Urban Planner</td></tr>
+                            <tr><td><strong>B.Planning</strong></td><td>Maths req.</td><td>4 Years</td><td>JEE Main Paper 2B / State Exams</td><td>Urban/Town Planner</td></tr>
+                            <tr><td><strong>B.Des (Tech / Product)</strong></td><td>Any/PCM</td><td>4 Years</td><td>UCEED, NID DAT, NIFT</td><td>UI/UX Designer, Product Designer</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Computer, Pure Sciences & Research -->
+        <div class="tab-pane fade" id="sci" role="tabpanel">
+            <div class="card shadow p-4">
+                <h3 class="text-info mb-2">3. Computer, Pure Sciences & Research</h3>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Degree</th>
+                                <th>12th Stream</th>
+                                <th>Duration</th>
+                                <th>Entrance Exam / Route</th>
+                                <th>Common Careers</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>BCA</strong></td><td>Any / Maths req.</td><td>3-4 Years</td><td>CUET/University Exam</td><td>Software / Web Developer</td></tr>
+                            <tr><td><strong>B.Sc CS/IT</strong></td><td>Maths / CS</td><td>3-4 Years</td><td>CUET/State University</td><td>Programmer, System Admin</td></tr>
+                            <tr><td><strong>B.Sc Data Science / AI</strong></td><td>Maths / Science</td><td>3-4 Years</td><td>CUET/University Exam</td><td>Junior Data Analyst</td></tr>
+                            <tr><td><strong>B.Sc Physics / Maths</strong></td><td>PCM</td><td>3-4 Years</td><td>CUET/Central Varsities</td><td>Research Assistant, Analyst</td></tr>
+                            <tr><td><strong>B.Sc Agriculture / Forestry</strong></td><td>PCB/PCM</td><td>4 Years</td><td>CUET-ICAR / State CETs</td><td>Agriculture Officer, Manager</td></tr>
+                            <tr><td><strong>Integrated BS-MS</strong></td><td>PCM/PCB</td><td>5 Years</td><td>IAT (IISERS), NEST</td><td>Research Scientist, Academic</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Commerce, Accounting, Finance & Management -->
+        <div class="tab-pane fade" id="com" role="tabpanel">
+            <div class="card shadow p-4">
+                <h3 class="text-warning mb-2">4. Commerce, Accounting, Finance & Management</h3>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Degree / Professional</th>
+                                <th>12th Stream</th>
+                                <th>Duration</th>
+                                <th>Entrance Exam / Route</th>
+                                <th>Common Careers</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>B.Com / B.Com (Hons)</strong></td><td>Commerce / Any</td><td>3-4 Years</td><td>CUET / Merit-based</td><td>Accountant, Financial Analyst</td></tr>
+                            <tr><td><strong>BBA / BMS</strong></td><td>Any Stream</td><td>3-4 Years</td><td>CUET / IPMAT / Institute Tests</td><td>Business Analyst, Executive</td></tr>
+                            <tr><td><strong>Integrated BBA+MBA</strong></td><td>Any Stream</td><td>5 Years</td><td>IPMAT (IIM Indore/Rohtak, etc.)</td><td>Management Consultant, Manager</td></tr>
+                            <tr><td><strong>Chartered Accountancy</strong></td><td>Any (Comm. pref)</td><td>4-5 Years</td><td>ICAI CA Foundation</td><td>Auditor, Tax Consultant, CFO</td></tr>
+                            <tr><td><strong>Company Secretary (CS)</strong></td><td>Any Stream</td><td>3-4 Years</td><td>ICSI CSEET</td><td>Corporate Compliance Officer</td></tr>
+                            <tr><td><strong>CMA (Cost Accounting)</strong></td><td>Any Stream</td><td>3-4 Years</td><td>ICMAI Foundation</td><td>Cost Auditor, Financial Controller</td></tr>
+                            <tr><td><strong>BA/B.Sc Economics</strong></td><td>Maths often req.</td><td>3-4 Years</td><td>CUET / University Entrance</td><td>Economic Analyst, Policy Researcher</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Law, Humanities & Social Sciences -->
+        <div class="tab-pane fade" id="law" role="tabpanel">
+            <div class="card shadow p-4">
+                <h3 class="text-secondary mb-2">5. Law, Humanities & Social Sciences</h3>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Degree</th>
+                                <th>12th Stream</th>
+                                <th>Duration</th>
+                                <th>Entrance Exam / Route</th>
+                                <th>Common Careers</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>BA LLB / BBA LLB</strong></td><td>Any Stream</td><td>5 Years</td><td>CLAT, AILET, SLAT, LSAT</td><td>Corporate Lawyer, Advocate</td></tr>
+                            <tr><td><strong>BA Psychology / Soc</strong></td><td>Any Stream</td><td>3-4 Years</td><td>CUET / Merit-based</td><td>Counselor, HR, Social Sector</td></tr>
+                            <tr><td><strong>BA Journalism / JMC</strong></td><td>Any Stream</td><td>3-4 Years</td><td>CUET / University Entrance</td><td>Journalist, PR Executive, Editor</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Creative Careers -->
+        <div class="tab-pane fade" id="cre" role="tabpanel">
+            <div class="card shadow p-4">
+                <h3 class="text-danger mb-2">6. Design, Media, Hospitality & Creative Careers</h3>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Degree</th>
+                                <th>12th Stream</th>
+                                <th>Duration</th>
+                                <th>Entrance Exam / Route</th>
+                                <th>Common Careers</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>B.Des Fashion / Comm</strong></td><td>Any Stream</td><td>4 Years</td><td>NIFT, NID DAT, UCEED</td><td>Fashion Designer, UI/UX Specialist</td></tr>
+                            <tr><td><strong>B.Sc Animation / VFX</strong></td><td>Any Stream</td><td>3-4 Years</td><td>Aptitude / Institute Route</td><td>3D Animator, VFX Artist</td></tr>
+                            <tr><td><strong>BHM (Hotel Mgmt)</strong></td><td>Any Stream</td><td>3-4 Years</td><td>NCHM JEE / University Route</td><td>Hotel Manager, Operations Exec</td></tr>
+                            <tr><td><strong>Culinary Arts</strong></td><td>Any Stream</td><td>3 Years</td><td>Institute Entrance / Portfolio</td><td>Chef, Food Entrepreneur</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Aviation & Defence -->
+        <div class="tab-pane fade" id="avi" role="tabpanel">
+            <div class="card shadow p-4">
+                <h3 class="text-dark mb-2">7. Aviation, Defence, Maritime & Vocational</h3>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Degree / Career</th>
+                                <th>12th Stream</th>
+                                <th>Typical Duration</th>
+                                <th>Selection / Entrance Route</th>
+                                <th>Common Careers</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Commercial Pilot (CPL)</strong></td><td>Physics & Mathematics</td><td>1.5-2.5 Yrs</td><td>DGCA Flying Schools / Medicals</td><td>First Officer, Commercial Pilot</td></tr>
+                            <tr><td><strong>B.Sc Nautical Science</strong></td><td>PCM</td><td>3 Years</td><td>IMU CET / Sponsorship Test</td><td>Deck Officer, Merchant Navy</td></tr>
+                            <tr><td><strong>NDA (Army/Navy/Air Force)</strong></td><td>Any (PCM for Navy/AF)</td><td>4 Years</td><td>UPSC NDA Exam + SSB Interview</td><td>Commissioned Officer in Defence</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Placement Salaries -->
+        <div class="tab-pane fade" id="sal" role="tabpanel">
+            <div class="card shadow p-4">
+                <h3 class="text-success mb-2">8. Placement Salary Comparison (Broad Entry-Level Ranges)</h3>
+                <p class="text-muted small">Note: Placement stats vary significantly by institution tier (IITs/IIMs vs. tier-3 colleges).</p>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Career Path</th>
+                                <th>Broad Starting Earnings to Investigate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Software / Data Science / AI</td><td>₹3.5-12.0 LPA (Top Tier: 20-50+ LPA)</td></tr>
+                            <tr><td>MBBS (Junior Doctor / MO)</td><td>₹4.5-12.0 LPA</td></tr>
+                            <tr><td>Corporate Law (NLUs)</td><td>₹4.0-14.0 LPA</td></tr>
+                            <tr><td>UI/UX & Product Design</td><td>₹3.5-10.0 LPA</td></tr>
+                            <tr><td>Core Engineering (Mech/Civil/EE)</td><td>₹2.5-8.0 LPA</td></tr>
+                            <tr><td>CA / Corporate Finance</td><td>₹6.0-12.0 LPA</td></tr>
+                            <tr><td>Commercial Pilot (CPL)</td><td>₹12.0-20.0 LPA</td></tr>
+                            <tr><td>BBA / Integrated Management</td><td>₹3.0-8.0 LPA</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-4">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}
