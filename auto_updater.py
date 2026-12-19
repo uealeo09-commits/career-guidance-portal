@@ -198,6 +198,81 @@ def cleanup_expired_exams():
         db.session.commit()
         print(f"Auto-cleanup: removed {removed} expired or old exam entries.")
 
+FACULTYPLUS_URL = "https://www.facultyplus.com/"
+
+def sync_facultyplus_recruitments(headers, cutoff):
+    """
+    Mirrors live recruitment posts from facultyplus.com into the Exam table
+    under category='Recruitment'. Automatically removes any FacultyPlus row
+    from portal.db once it disappears from the website.
+    """
+    try:
+        response = requests.get(FACULTYPLUS_URL, headers=headers, timeout=6)
+        response.raise_for_status()
+        soup = BeautifulSoup(response.text, "html.parser")
+    except Exception as e:
+        print(f"Error scraping {FACULTYPLUS_URL}: {e}")
+        # If the site temporarily times out, DO NOT delete existing records
+        return 0, 0
+
+    live_links = {}
+    keywords = [
+        "recruitment", "hiring", "vacancy", "vacancies", "faculty",
+        "professor", "lecturer", "walk-in", "jrf", "srf", "research associate",
+        "teaching", "instructor", "non-teaching", "fellow"
+    ]
+
+    for a_tag in soup.find_all("a", href=True):
+        title = " ".join(a_tag.text.split())
+        full_url = urljoin(FACULTYPLUS_URL, a_tag["href"])
+
+        # Keep only actual FacultyPlus post links (ignore category/tag/nav pages)
+        if "facultyplus.com/" not in full_url:
+            continue
+        if any(skip in full_url for skip in ["/category/", "/tag/", "/author/", "/page/", "#", "?"]):
+            continue
+        if full_url.rstrip("/") == FACULTYPLUS_URL.rstrip("/"):
+            continue
+        if not (20 < len(title) < 160):
+            continue
+        if not any(kw in title.lower() for kw in keywords):
+            continue
+
+        # Truncate to fit Exam.name column (String(150))
+        live_links[full_url] = title[:148]
+
+    # Safety check: if we got 0 links (layout change or block), skip deletion
+    if not live_links:
+        print("FacultyPlus returned 0 links — skipping auto-removal for safety.")
+        return 0, 0
+
+    # 1. AUTO-REMOVE notifications that are no longer on facultyplus.com
+    removed = 0
+    existing_fp = Exam.query.filter(Exam.official_link.like("%facultyplus.com%")).all()
+    for row in existing_fp:
+        if row.official_link not in live_links:
+            db.session.delete(row)
+            removed += 1
+
+    # 2. AUTO-ADD new notifications found on facultyplus.com
+    added = 0
+    for url, title in live_links.items():
+        if not Exam.query.filter_by(official_link=url).first():
+            db.session.add(
+                Exam(
+                    name=title,
+                    deadline="Check Notice",
+                    exam_date="Walk-in / Ongoing",
+                    category="Recruitment",
+                    official_link=url,
+                )
+            )
+            added += 1
+
+    print(f"FacultyPlus sync: added {added}, removed {removed}.")
+    return added, removed
+
+
 
 def run_all_scrapers(flask_app=None):
     if flask_app is None:
@@ -225,7 +300,7 @@ def run_all_scrapers(flask_app=None):
             keywords = source["keywords"]
 
             try:
-                response = requests.get(base_url, headers=headers, timeout=15)
+                response = requests.get(base_url, headers=headers, timeout=6)
                 soup = BeautifulSoup(response.text, "html.parser")
                 links = soup.find_all("a", href=True)
 
@@ -264,8 +339,10 @@ def run_all_scrapers(flask_app=None):
             except Exception as e:
                 print(f"Error scraping {base_url}: {e}")
 
+        fp_added, fp_removed = sync_facultyplus_recruitments(headers, cutoff)
+        total_added += fp_added
         db.session.commit()
-        print(f"Sync complete! Added {total_added} upcoming exam notifications.")
+        print(f"Sync complete! Added {total_added} upcoming exam notifications (removed {fp_removed} old FacultyPlus posts).")
 
 
 if __name__ == "__main__":

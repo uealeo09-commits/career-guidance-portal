@@ -1,5 +1,6 @@
 import os
 import threading
+sync_lock = threading.Lock()
 from flask import Flask, render_template, request, redirect, url_for, session
 from apscheduler.schedulers.background import BackgroundScheduler
 from sqlalchemy import inspect, text
@@ -18,12 +19,36 @@ app.config['SQLALCHEMY_DATABASE_URI'] = db_path
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db.init_app(app)
 
+def safe_run_exam_sync():
+    if not sync_lock.acquire(blocking=False):
+        print("Sync already in progress — skipping.")
+        return
+    try:
+        run_all_scrapers(app)
+    except Exception as e:
+        print(f"Exam sync error: {e}")
+    finally:
+        sync_lock.release()
+
+
+def safe_run_scholarship_sync():
+    if not sync_lock.acquire(blocking=False):
+        print("Sync already in progress — skipping.")
+        return
+    try:
+        run_scholarship_scrapers(app)
+    except Exception as e:
+        print(f"Scholarship sync error: {e}")
+    finally:
+        sync_lock.release()
+
 
 def initial_sync_if_empty():
     with app.app_context():
         if Exam.query.count() == 0:
-            run_all_scrapers(app)
+            safe_run_exam_sync()
         if Scholarship.query.count() == 0:
+            safe_run_scholarship_sync()
             run_scholarship_scrapers(app)
 
 
@@ -531,7 +556,7 @@ def exams():
 
 @app.route('/sync-now')
 def sync_now():
-    run_all_scrapers(app)
+    threading.Thread(target=safe_run_exam_sync, daemon=True).start()
     return redirect(url_for('exams'))
 
 
@@ -544,7 +569,7 @@ def scholarships():
 
 @app.route('/sync-scholarships')
 def sync_scholarships():
-    run_scholarship_scrapers(app)
+    threading.Thread(target=safe_run_scholarship_sync, daemon=True).start()
     return redirect(url_for('scholarships'))
 
 
